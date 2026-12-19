@@ -1,8 +1,8 @@
 name: Label New Issues
 
-on: 
-  issues: 
-    types: [opened]
+on:
+  issues:
+    types: [opened, reopened]
 
 jobs:
   label-issues:
@@ -10,13 +10,14 @@ jobs:
     permissions:
       issues: write
       contents: read
-    
+
     steps:
-      - name: Checkout respository
+      - name: Checkout repository
         uses: actions/checkout@v6
-      - name: Add traige label
+
+      - name: Add triage label
         env:
-          GH_Token: ${{secrets.GITHUB_TOKEN}}
-          ISSUE_NUMBER: ${{github.event.issue.number}}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
           LABEL: "triage"
         run: gh issue edit "$ISSUE_NUMBER" --add-label "$LABEL"
